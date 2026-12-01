@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>VMED · Feliz Natal!</title>
+<meta name="description" content="Feliz Natal e um Próspero Ano Novo!">
+<meta property="og:type" content="website">
+<meta property="og:title" content="VMED · Feliz Natal!">
+<meta property="og:description" content="Feliz Natal e um Próspero Ano Novo!">
+<meta name="theme-color" content="#c9546f">
+<style>
+html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#c9546f}
+#app{position:fixed;inset:0;display:flex;justify-content:center;container-type:size}
+#stage{position:relative;height:100%;width:100vw;width:clamp(52.9cqh,100cqw,59.6cqh);overflow:hidden;container-type:inline-size;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.cheio{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block;pointer-events:none}
+video{background:#c9546f}
+#moldura,#veu{opacity:0;transition:opacity 1s ease}
+#veu{transition-duration:1.4s}
+.on#moldura,.on#veu{opacity:1}
+#texto{position:absolute;inset:0;pointer-events:none}
+.linha{position:absolute;display:block;visibility:hidden}
+#caneta{position:absolute;width:4.2cqw;height:4.2cqw;margin:-2.1cqw 0 0 -2.1cqw;border-radius:50%;opacity:0;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,255,255,.95) 0,rgba(255,226,160,.75) 22%,rgba(255,214,140,0) 68%);transition:opacity .35s}
+#capa{position:absolute;inset:0;cursor:pointer;transition:opacity .7s ease;border:0;padding:0;background:none;width:100%;height:100%}
+#capa.sai{opacity:0;pointer-events:none}
+#abrir{position:absolute;left:22.317%;top:90.909%;width:55.260%;height:7.775%;animation:respira 2.4s ease-in-out infinite;pointer-events:none}
+@keyframes respira{0%,100%{opacity:.78;transform:scale(1)}50%{opacity:1;transform:scale(1.035)}}
+.leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+</style>
+</head>
+<body>
+<div id="app"><main id="stage">
+  <video id="video" class="cheio" playsinline webkit-playsinline preload="auto" poster="capa.jpg" loop></video>
+  <img id="moldura" class="cheio" src="moldura.jpg" alt="">
+  <img id="veu" class="cheio" src="veu.png" alt="">
+  <div id="texto" aria-hidden="true"></div>
+  <div id="caneta"></div>
+  <p class="leitor">Feliz Natal! Neste Natal, celebramos muito mais do que conquistas: celebramos as parcerias, a confiança e as conexões que tornam nossa caminhada especial. Agradecemos a todos os clientes, parceiros e amigos que estiveram conosco ao longo deste ano. Que esta época seja repleta de amor, paz e esperança, e que o novo ano traga saúde, prosperidade e novas oportunidades para realizarmos grandes conquistas juntos. Que a esperança floresça e que nunca faltem motivos para celebrar! Com carinho, VMED Representação Comercial Feliz Natal e um Próspero Ano Novo!</p>
+  <button id="capa" aria-label="Clique para abrir">
+    <img class="cheio" src="capa.jpg" alt="Cartão de Natal VMED Representação Comercial">
+    <img id="abrir" src="abrir.webp" alt="">
+  </button>
+</main></div>
+<script>
+const LINHAS = [{"arq": "l00.webp", "t": "Feliz Natal!", "x": 0.29330499468650373, "y": 0.16208133971291866, "w": 0.4117959617428268, "h": 0.10974880382775119, "ini": 0.08790322580645162, "fim": 0.9133870967741935, "mx": 0.5005449591280658, "pausa": true}, {"arq": "l01.webp", "t": "Neste Natal, celebramos muito mais do que conquistas:", "x": 0.07226354941551541, "y": 0.22129186602870812, "w": 0.8538788522848034, "h": 0.07476076555023924, "ini": 0.04239265712507778, "fim": 0.9582296204107031, "mx": 0.5000800000000009, "pausa": true}, {"arq": "l02.webp", "t": "celebramos as parcerias, a confiança e as conexões que", "x": 0.07545164718384698, "y": 0.2473086124401914, "w": 0.8475026567481403, "h": 0.07476076555023924, "ini": 0.04286344043887148, "fim": 0.9577635188087774, "mx": 0.4986400000000003, "pausa": false}, {"arq": "l03.webp", "t": "tornam nossa caminhada especial.", "x": 0.2173219978746015, "y": 0.2730263157894737, "w": 0.5642933049946866, "h": 0.07476076555023924, "ini": 0.06369909369114878, "fim": 0.9363009063088512, "mx": 0.5012000000000008, "pausa": false}, {"arq": "l04.webp", "t": "Agradecemos a todos os clientes, parceiros e amigos que", "x": 0.06854410201912858, "y": 0.3104066985645933, "w": 0.8618490967056323, "h": 0.07476076555023924, "ini": 0.04168753853267571, "fim": 0.9583124614673243, "mx": 0.4997600000000002, "pausa": true}, {"arq": "l05.webp", "t": "estiveram conosco ao longo deste ano.", "x": 0.1971307120085016, "y": 0.33642344497607657, "w": 0.6046758767268863, "h": 0.07476076555023924, "ini": 0.059637247363796136, "fim": 0.9403627526362038, "mx": 0.4983199999999997, "pausa": false}, {"arq": "l06.webp", "t": "Que esta época seja repleta de amor, paz e esperança, e que", "x": 0.04250797024442083, "y": 0.37350478468899523, "w": 0.9133900106269925, "h": 0.07476076555023924, "ini": 0.03968513670738802, "fim": 0.9608965968586387, "mx": 0.500880000000001, "pausa": true}, {"arq": "l07.webp", "t": "o novo ano traga saúde, prosperidade e novas", "x": 0.1381509032943677, "y": 0.39952153110047844, "w": 0.722635494155154, "h": 0.07476076555023924, "ini": 0.04967830882352941, "fim": 0.9503216911764706, "mx": 0.4994400000000005, "pausa": false}, {"arq": "l08.webp", "t": "oportunidades para realizarmos grandes conquistas juntos.", "x": 0.04197662061636557, "y": 0.4255382775119617, "w": 0.9149840595111584, "h": 0.07476076555023924, "ini": 0.0392031431475029, "fim": 0.960796856852497, "mx": 0.498, "pausa": false}, {"arq": "l09.webp", "t": "Que a esperança floresça e que nunca faltem", "x": 0.09298618490967056, "y": 0.46202153110047844, "w": 0.8124335812964931, "h": 0.08014354066985646, "ini": 0.044539936232831916, "fim": 0.9561140860039241, "mx": 0.49992537313432844, "pausa": true}, {"arq": "l10.webp", "t": "motivos para celebrar!", "x": 0.27948990435706694, "y": 0.49192583732057416, "w": 0.4399574920297556, "h": 0.08014354066985646, "ini": 0.0818142361111111, "fim": 0.9181857638888888, "mx": 0.5011194029850753, "pausa": false}, {"arq": "l11.webp", "t": "Com carinho,", "x": 0.36928799149840597, "y": 0.5340909090909091, "w": 0.2603613177470776, "h": 0.07476076555023924, "ini": 0.13839285714285715, "fim": 0.8616071428571429, "mx": 0.499119999999999, "pausa": true}, {"arq": "l12.webp", "t": "VMED", "x": 0.40435706695005313, "y": 0.5636961722488039, "w": 0.1902231668437832, "h": 0.0729665071770335, "ini": 0.1894858589385475, "fim": 0.8105141410614525, "mx": 0.4981147540983605, "pausa": true}, {"arq": "l13.webp", "t": "Representação Comercial", "x": 0.2964930924548353, "y": 0.5882177033492823, "w": 0.40541976620616366, "h": 0.0729665071770335, "ini": 0.0896543250327654, "fim": 0.9116562909567497, "mx": 0.4984426229508192, "pausa": true}, {"arq": "l14.webp", "t": "Feliz Natal e um", "x": 0.31137088204038255, "y": 0.6214114832535885, "w": 0.3756641870350691, "h": 0.08462918660287082, "ini": 0.09678880834512023, "fim": 0.9046256188118812, "mx": 0.5007773851590099, "pausa": true}, {"arq": "l15.webp", "t": "Próspero Ano Novo!", "x": 0.281615302869288, "y": 0.6546052631578947, "w": 0.4357066950053135, "h": 0.08462918660287082, "ini": 0.082421875, "fim": 0.917578125, "mx": 0.5033215547703166, "pausa": false}];
+const PARTES = ["video.mp4"];
+const MOMENTO_MOLDURA = 12.9;   // segundo em que a animação do vídeo assenta
+const LETRAS_POR_SEGUNDO = 27;
+const $ = id => document.getElementById(id);
+const video = $('video'), capa = $('capa'), caneta = $('caneta');
+let aberto = false, escrevendo = false;
+
+const imgs = LINHAS.map(l => {
+  const i = new Image(); i.className = 'linha'; i.alt = ''; i.src = l.arq;
+  Object.assign(i.style, {left:l.x*100+'%', top:l.y*100+'%', width:l.w*100+'%', height:l.h*100+'%'});
+  $('texto').appendChild(i); return i;
+});
+
+if (PARTES.length === 1) video.src = PARTES[0];
+else Promise.all(PARTES.map(p => fetch(p).then(r => r.blob())))
+  .then(b => { video.src = URL.createObjectURL(new Blob(b, {type:'video/mp4'})); if (aberto) toca(); });
+
+function toca(){
+  const p = video.play();
+  if (p) p.catch(e => { if (e && e.name === 'NotAllowedError') { video.muted = true; video.play().catch(()=>{}); } });
+}
+function abre(){
+  if (aberto) return; aberto = true;
+  video.muted = false; toca();
+  requestAnimationFrame(vigia);
+}
+capa.addEventListener('click', abre);
+video.addEventListener('playing', () => capa.classList.add('sai'));
+// se o celular bloqueou o som, o próximo toque libera
+document.addEventListener('click', () => { if (aberto && video.muted) { video.muted = false; toca(); } });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && aberto) toca(); });
+$('stage').addEventListener('click', () => { if (aberto && video.paused) toca(); });
+
+// o vídeo segue tocando por trás da moldura: é dele a música, que repete sozinha
+function vigia(){
+  if (escrevendo) return;
+  if (video.currentTime >= MOMENTO_MOLDURA) { escrevendo = true; $('moldura').classList.add('on'); $('veu').classList.add('on'); setTimeout(escreve, 900); return; }
+  requestAnimationFrame(vigia);
+}
+function mascara(img, p){
+  const m = p >= 1 ? 'none' : `linear-gradient(90deg,#000 ${(p*100-3).toFixed(2)}%,transparent ${(p*100+1).toFixed(2)}%)`;
+  img.style.webkitMaskImage = m; img.style.maskImage = m;
+}
+function escreve(){
+  let t = 0;
+  const plano = LINHAS.map((l, i) => {
+    if (i && l.pausa) t += 0.35;
+    const d = Math.max(0.5, l.t.length / LETRAS_POR_SEGUNDO), item = {ini:t, d}; t += d; return item;
+  });
+  const t0 = performance.now();
+  (function quadro(agora){
+    const s = Math.max(0, (agora - t0) / 1000);
+    let ponta = null;
+    plano.forEach((q, i) => {
+      const f = (s - q.ini) / q.d, img = imgs[i], l = LINHAS[i];
+      if (f <= 0) return;
+      if (f >= 1) { if (img.dataset.ok) return; img.dataset.ok = 1; img.style.visibility = 'visible'; mascara(img, 1); return; }
+      const p = l.ini + (l.fim - l.ini) * f + 0.01;
+      mascara(img, p); img.style.visibility = 'visible';
+      ponta = {x:l.x + l.w*p, y:l.y + l.h*(0.5 + Math.sin(s*17)*0.06)};
+    });
+    if (ponta) { caneta.style.left = ponta.x*100+'%'; caneta.style.top = ponta.y*100+'%'; }
+    caneta.style.opacity = ponta ? 1 : 0;
+    if (s < t) requestAnimationFrame(quadro);
+    else { imgs.forEach(i => { i.style.visibility = 'visible'; mascara(i, 1); }); caneta.style.opacity = 0; document.body.dataset.pronto = 1; }
+  })(t0);
+  document.body.dataset.duracao = t.toFixed(1);
+}
+</script>
+</body>
+</html>
